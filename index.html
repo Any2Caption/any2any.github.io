@@ -3,1208 +3,248 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Any-to-Any Multimodal Intelligence | A2A-MI</title>
-  <meta
-    name="description"
-    content="A research hub for Any-to-Any Multimodal Intelligence (A2A-MI), covering standalone papers, benchmarks, workshops, and upcoming surveys."
-  />
+  <title>Any2Any-Verse | Any-to-Any Multimodal Foundation Models</title>
+  <meta name="description" content="Any2Any-Verse: a research series on any-to-any multimodal foundation models that understand and generate across arbitrary combinations of modalities. NExT-GPT, UniM, the A2A-MML workshop and Awesome Any2Any." />
+  <meta name="theme-color" content="#f6f1e7" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Cormorant+Garamond:wght@500;600;700&amp;display=swap"
-    rel="stylesheet"
-  />
-
-  <style>
-    :root {
-      --bg: #f5f0e8;
-      --bg-soft: #fbf8f2;
-      --surface: rgba(255, 252, 246, 0.8);
-      --surface-strong: rgba(255, 252, 246, 0.94);
-      --surface-dark: #1d2940;
-      --line: rgba(26, 36, 52, 0.12);
-      --line-strong: rgba(26, 36, 52, 0.2);
-      --text: #162033;
-      --muted: rgba(22, 32, 51, 0.76);
-      --muted-soft: rgba(22, 32, 51, 0.58);
-      --navy: #213a63;
-      --teal: #1b8f89;
-      --gold: #d59d3d;
-      --coral: #d5674f;
-      --glow: rgba(27, 143, 137, 0.18);
-      --shadow-xl: 0 28px 70px rgba(17, 24, 39, 0.12);
-      --shadow-lg: 0 16px 42px rgba(17, 24, 39, 0.1);
-      --shadow-sm: 0 10px 24px rgba(17, 24, 39, 0.08);
-      --radius-xl: 30px;
-      --radius-lg: 24px;
-      --radius-md: 18px;
-      --maxw: 1200px;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      color: var(--text);
-      font-family: "Manrope", "Segoe UI", sans-serif;
-      background:
-        radial-gradient(circle at 10% 0%, rgba(213, 157, 61, 0.12), transparent 30%),
-        radial-gradient(circle at 88% 14%, rgba(27, 143, 137, 0.12), transparent 28%),
-        radial-gradient(circle at 58% 88%, rgba(33, 58, 99, 0.08), transparent 26%),
-        linear-gradient(180deg, #f3ede3 0%, #f8f4ee 32%, #f7f1e8 100%);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.15) 1px, transparent 1px);
-      background-size: 80px 80px;
-      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.25), transparent 85%);
-      opacity: 0.3;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    .page {
-      width: min(var(--maxw), calc(100% - 32px));
-      margin: 0 auto;
-      padding: 24px 0 72px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 16px;
-      z-index: 20;
-      margin-bottom: 22px;
-    }
-
-    .topbar-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 14px 18px;
-      border: 1px solid rgba(255, 255, 255, 0.56);
-      border-radius: 20px;
-      background:
-        linear-gradient(135deg, rgba(255, 251, 244, 0.9), rgba(248, 241, 230, 0.82)),
-        radial-gradient(circle at 16% 50%, rgba(213, 157, 61, 0.12), transparent 30%),
-        radial-gradient(circle at 86% 40%, rgba(27, 143, 137, 0.1), transparent 26%);
-      color: var(--text);
-      backdrop-filter: blur(18px);
-      box-shadow: 0 18px 42px rgba(17, 24, 39, 0.1);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .brand-mark {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      flex: 0 0 auto;
-      background:
-        radial-gradient(circle at 28% 30%, rgba(255, 255, 255, 0.92), transparent 28%),
-        linear-gradient(135deg, var(--gold), var(--teal) 55%, var(--navy));
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.5),
-        0 10px 25px rgba(0, 0, 0, 0.22);
-    }
-
-    .brand-copy {
-      min-width: 0;
-    }
-
-    .brand-copy strong {
-      display: block;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-    }
-
-    .brand-copy span {
-      display: block;
-      color: var(--muted-soft);
-      font-size: 11px;
-      white-space: nowrap;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .nav-links a {
-      padding: 10px 14px;
-      border-radius: 999px;
-      color: rgba(22, 32, 51, 0.8);
-      font-size: 13px;
-      font-weight: 600;
-      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
-    }
-
-    .nav-links a:hover {
-      background: rgba(255, 255, 255, 0.5);
-      color: var(--navy);
-      transform: translateY(-1px);
-    }
-
-    .nav-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 16px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #f0b657, #d77752);
-      color: #1c2432;
-      box-shadow: 0 12px 24px rgba(213, 157, 61, 0.22);
-      font-size: 13px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .hero {
-      position: relative;
-      overflow: hidden;
-      border-radius: calc(var(--radius-xl) + 4px);
-      padding: 38px;
-      background:
-        linear-gradient(135deg, rgba(255, 251, 244, 0.96), rgba(247, 240, 230, 0.94)),
-        radial-gradient(circle at 12% 18%, rgba(213, 157, 61, 0.18), transparent 28%),
-        radial-gradient(circle at 88% 14%, rgba(27, 143, 137, 0.16), transparent 26%),
-        radial-gradient(circle at 50% 100%, rgba(33, 58, 99, 0.08), transparent 32%);
-      border: 1px solid rgba(255, 255, 255, 0.56);
-      color: var(--text);
-      box-shadow: var(--shadow-xl);
-      isolation: isolate;
-    }
-
-    .hero::before,
-    .hero::after {
-      content: "";
-      position: absolute;
-      border-radius: 999px;
-      filter: blur(8px);
-      pointer-events: none;
-    }
-
-    .hero::before {
-      width: 420px;
-      height: 420px;
-      top: -140px;
-      right: -100px;
-      background: radial-gradient(circle, rgba(27, 143, 137, 0.16), transparent 68%);
-    }
-
-    .hero::after {
-      width: 360px;
-      height: 360px;
-      left: -140px;
-      bottom: -170px;
-      background: radial-gradient(circle, rgba(213, 157, 61, 0.14), transparent 68%);
-    }
-
-    .hero-grid {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: minmax(0, 0.96fr) minmax(420px, 1.04fr);
-      gap: 34px;
-      align-items: center;
-      margin-top: 24px;
-    }
-
-    .hero-copy {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .hero-titleline {
-      display: flex;
-      align-items: baseline;
-      gap: 0.16em;
-      white-space: nowrap;
-      font-size: clamp(20px, 4vw, 44px);
-      line-height: 1;
-      letter-spacing: -0.03em;
-    }
-
-    .hero-acronym {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 1.38em;
-      font-weight: 700;
-      color: var(--navy);
-    }
-
-    .hero-divider {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 1.08em;
-      color: rgba(22, 32, 51, 0.48);
-    }
-
-    .hero-fullname {
-      font-size: 1.1em;
-      font-weight: 800;
-      letter-spacing: 0.01em;
-      color: var(--teal);
-    }
-
-    .hero-description {
-      display: grid;
-      gap: 16px;
-    }
-
-    .hero-description p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 17px;
-      line-height: 1.4;
-      text-align: justify;
-      text-justify: inter-word;
-    }
-
-    .hero-description strong {
-      color: var(--text);
-    }
-
-    .nav-cta:hover {
-      transform: translateY(-1px);
-    }
-
-    .hero-visual {
-      display: flex;
-      align-items: stretch;
-    }
-
-    .visual-frame {
-      width: 100%;
-      padding: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.48);
-      background: rgba(255, 252, 246, 0.62);
-      box-shadow: 0 18px 34px rgba(17, 24, 39, 0.08);
-      overflow: hidden;
-      border-radius: 26px;
-      background:
-        radial-gradient(circle at 18% 20%, rgba(213, 157, 61, 0.16), transparent 32%),
-        radial-gradient(circle at 80% 10%, rgba(27, 143, 137, 0.18), transparent 32%),
-        rgba(255, 255, 255, 0.3);
-    }
-
-    .visual-frame img {
-      width: 100%;
-      min-height: 430px;
-      object-fit: contain;
-      border-radius: 18px;
-      border: 1px solid rgba(22, 32, 51, 0.08);
-      background: #fff;
-      padding: 4px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .section-block {
-      margin-top: 26px;
-      padding: 28px;
-      border: 1px solid rgba(255, 255, 255, 0.36);
-      border-radius: var(--radius-xl);
-      background: var(--surface);
-      backdrop-filter: blur(14px);
-      box-shadow: var(--shadow-lg);
-    }
-
-    .section-header {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 18px;
-      margin-bottom: 22px;
-    }
-
-    .section-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      color: var(--teal);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .section-kicker::before {
-      content: "";
-      width: 20px;
-      height: 1px;
-      background: rgba(27, 143, 137, 0.5);
-    }
-
-    .section-title {
-      margin: 0;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(34px, 4vw, 50px);
-      line-height: 0.98;
-      letter-spacing: -0.03em;
-    }
-
-    .section-deck {
-      max-width: 680px;
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.7;
-    }
-
-    .connection-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .connection-card {
-      position: relative;
-      min-height: 220px;
-      padding: 22px;
-      border-radius: var(--radius-lg);
-      background: var(--surface-strong);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow-sm);
-      overflow: hidden;
-    }
-
-    .connection-card::after {
-      content: "";
-      position: absolute;
-      inset: auto -20% -40% auto;
-      width: 140px;
-      height: 140px;
-      border-radius: 999px;
-      background: radial-gradient(circle, rgba(27, 143, 137, 0.12), transparent 70%);
-      pointer-events: none;
-    }
-
-    .connection-index {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      margin-bottom: 14px;
-      background: rgba(33, 58, 99, 0.08);
-      color: var(--navy);
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .connection-card h3 {
-      margin: 0 0 10px;
-      font-size: 20px;
-      line-height: 1.2;
-    }
-
-    .connection-card p {
-      margin: 0 0 12px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.65;
-    }
-
-    .connection-card ul {
-      margin: 0;
-      padding-left: 18px;
-      color: var(--muted-soft);
-      font-size: 13px;
-      line-height: 1.6;
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    #models .cards-grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    #benchmarks .cards-grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    #workshops .cards-grid,
-    #surveys .cards-grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .paper-card {
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      border-radius: 26px;
-      background: rgba(255, 254, 251, 0.92);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-    }
-
-    .paper-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 20px 44px rgba(17, 24, 39, 0.14);
-      border-color: var(--line-strong);
-    }
-
-    .paper-media {
-      position: relative;
-      min-height: 270px;
-      padding: 16px;
-      border-bottom: 1px solid var(--line);
-      background:
-        radial-gradient(circle at 14% 18%, rgba(213, 157, 61, 0.16), transparent 28%),
-        radial-gradient(circle at 84% 16%, rgba(27, 143, 137, 0.16), transparent 28%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(250, 245, 237, 0.92));
-    }
-
-    .paper-media img {
-      width: 100%;
-      height: 100%;
-      min-height: 238px;
-      object-fit: contain;
-      border-radius: 18px;
-      border: 1px solid rgba(22, 32, 51, 0.08);
-      background: #fff;
-      padding: 8px;
-      box-shadow: 0 14px 32px rgba(17, 24, 39, 0.08);
-    }
-
-    .paper-body {
-      display: flex;
-      flex: 1;
-      flex-direction: column;
-      gap: 14px;
-      padding: 20px;
-    }
-
-    .paper-card.model-card {
-      display: grid;
-      grid-template-columns: minmax(520px, 1.3fr) minmax(380px, 0.7fr);
-      align-items: stretch;
-      width: 100%;
-    }
-
-    .paper-card.model-card .paper-media {
-      min-height: 100%;
-      border-bottom: 0;
-      border-right: 1px solid var(--line);
-      padding: 18px;
-    }
-
-    .paper-card.model-card .paper-media img {
-      min-height: 100%;
-      height: 100%;
-    }
-
-    .paper-card.model-card .paper-body {
-      padding: 24px 22px;
-      justify-content: center;
-    }
-
-    .paper-topline {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .paper-type,
-    .paper-status,
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 28px;
-      padding: 0 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-    }
-
-    .paper-type {
-      background: rgba(33, 58, 99, 0.08);
-      color: var(--navy);
-    }
-
-    .paper-status {
-      background: rgba(213, 157, 61, 0.16);
-      color: #8b5f14;
-    }
-
-    .paper-card h3 {
-      margin: 0;
-      font-size: 22px;
-      line-height: 1.28;
-    }
-
-    .paper-card h3 span {
-      color: var(--coral);
-      font-size: 0.76em;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .paper-card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.72;
-    }
-
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .tag {
-      background: rgba(27, 143, 137, 0.1);
-      color: var(--teal);
-      text-transform: none;
-      letter-spacing: 0;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .card-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: auto;
-      padding-top: 4px;
-    }
-
-    .card-actions a,
-    .card-actions span {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 40px;
-      padding: 0 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .card-actions a {
-      border: 1px solid var(--line);
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.85);
-    }
-
-    .card-actions a.primary-link {
-      background: linear-gradient(135deg, rgba(33, 58, 99, 0.96), rgba(27, 143, 137, 0.92));
-      border-color: transparent;
-      color: #fffdf9;
-      box-shadow: 0 12px 26px rgba(27, 143, 137, 0.18);
-    }
-
-    .card-actions span {
-      background: rgba(22, 32, 51, 0.05);
-      color: var(--muted-soft);
-      border: 1px dashed rgba(22, 32, 51, 0.14);
-    }
-
-    .survey-shell {
-      min-height: 270px;
-      display: grid;
-      place-items: center;
-      padding: 18px;
-      border-radius: 18px;
-      border: 1px dashed rgba(22, 32, 51, 0.18);
-      background:
-        radial-gradient(circle at 24% 20%, rgba(213, 157, 61, 0.18), transparent 34%),
-        radial-gradient(circle at 78% 26%, rgba(27, 143, 137, 0.16), transparent 30%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(250, 244, 236, 0.82));
-    }
-
-    .survey-shell-inner {
-      width: min(100%, 360px);
-      padding: 28px 24px;
-      border-radius: 22px;
-      text-align: center;
-      background: rgba(255, 252, 247, 0.88);
-      border: 1px solid rgba(22, 32, 51, 0.1);
-      box-shadow: 0 18px 40px rgba(17, 24, 39, 0.08);
-    }
-
-    .survey-shell-inner strong {
-      display: block;
-      margin-bottom: 10px;
-      font-size: 20px;
-      line-height: 1.2;
-    }
-
-    .survey-shell-inner p {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.65;
-    }
-
-    .awesome-shell {
-      min-height: 270px;
-      display: grid;
-      place-items: center;
-      padding: 18px;
-      border-radius: 18px;
-      border: 1px dashed rgba(22, 32, 51, 0.18);
-      background:
-        radial-gradient(circle at 20% 18%, rgba(213, 157, 61, 0.16), transparent 32%),
-        radial-gradient(circle at 80% 24%, rgba(27, 143, 137, 0.16), transparent 30%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(250, 244, 236, 0.82));
-    }
-
-    .awesome-shell-inner {
-      width: min(100%, 440px);
-      display: grid;
-      gap: 14px;
-      padding: 26px 24px;
-      border-radius: 22px;
-      text-align: center;
-      background: rgba(255, 252, 247, 0.9);
-      border: 1px solid rgba(22, 32, 51, 0.1);
-      box-shadow: 0 18px 40px rgba(17, 24, 39, 0.08);
-    }
-
-    .awesome-shell-inner strong {
-      display: block;
-      font-size: 20px;
-      line-height: 1.2;
-    }
-
-    .awesome-shell-inner p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.7;
-    }
-
-    .awesome-mini-tag {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: fit-content;
-      margin: 0 auto;
-      min-height: 30px;
-      padding: 0 12px;
-      border-radius: 999px;
-      background: rgba(33, 58, 99, 0.08);
-      color: var(--navy);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .awesome-chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-    }
-
-    .awesome-chip {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 28px;
-      padding: 0 10px;
-      border-radius: 999px;
-      background: rgba(27, 143, 137, 0.08);
-      color: var(--teal);
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .footer {
-      margin-top: 26px;
-      padding: 8px 0 0;
-      color: var(--muted);
-      background: transparent;
-      border: 0;
-      box-shadow: none;
-    }
-
-    .footer-note {
-      padding-top: 24px;
-      border-top: 1px solid rgba(22, 32, 51, 0.08);
-      text-align: center;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.8;
-    }
-
-    .footer-contact {
-      margin-top: 8px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.9;
-    }
-
-    .footer-contact a {
-      color: var(--navy);
-    }
-
-    @media (max-width: 1080px) {
-      .hero-grid,
-      .connection-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .cards-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .paper-card.model-card {
-        grid-template-columns: 1fr;
-      }
-
-      .paper-card.model-card .paper-media {
-        border-right: 0;
-        border-bottom: 1px solid var(--line);
-      }
-    }
-
-    @media (max-width: 900px) {
-      .topbar-inner,
-      .section-header {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .nav-links {
-        justify-content: flex-start;
-      }
-    }
-
-    @media (max-width: 720px) {
-      .page {
-        width: min(var(--maxw), calc(100% - 20px));
-        padding-top: 14px;
-      }
-
-      .topbar {
-        top: 10px;
-      }
-
-      .topbar-inner,
-      .hero,
-      .section-block {
-        border-radius: 24px;
-      }
-
-      .hero,
-      .section-block {
-        padding: 22px;
-      }
-
-      .paper-media {
-        padding: 12px;
-      }
-
-      .brand-copy span {
-        white-space: normal;
-      }
-
-      .hero-titleline {
-        font-size: 16px;
-      }
-
-      .hero-description p {
-        font-size: 15px;
-        line-height: 1.82;
-      }
-
-      .visual-frame img {
-        min-height: 280px;
-      }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css" />
 </head>
-
 <body>
-  <div class="page">
-    <nav class="topbar" aria-label="Main navigation">
-      <div class="topbar-inner">
-        <div class="brand">
-          <div class="brand-mark" aria-hidden="true"></div>
-          <div class="brand-copy">
-            <strong>A2A-MI Series</strong>
-            <span>Any-to-Any Multimodal Intelligence</span>
-          </div>
-        </div>
+  <a class="skip" href="#main">Skip to content</a>
 
-        <div class="nav-links">
-          <a href="#overview">Overview</a>
-          <a href="#models">Models</a>
-          <a href="#benchmarks">Benchmarks</a>
-          <a href="#workshops">Workshops</a>
-          <a href="#surveys">Surveys</a>
-        </div>
+  <header class="nav" id="top">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Any2Any-Verse home">
+        <img src="assets/logo.png" alt="" width="36" height="36" />
+        <span>Any2Any<em>-Verse</em></span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="#why">Why</a>
+        <a href="#models">Models</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#workshops">Workshop</a>
+        <a href="#resources">Resources</a>
+      </nav>
+    </div>
+  </header>
 
-      </div>
-    </nav>
-
-    <header class="hero" id="top">
-      <div class="hero-titleline">
-        <span class="hero-acronym">A2A-MI</span>
-        <span class="hero-divider">:</span>
-        <span class="hero-fullname">Any-to-Any Multimodal Intelligence</span>
-      </div>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">Any2Any-Verse &middot; research series</p>
+      <h1 id="hero-title">Any-to-Any Multimodal <i>Foundation Models</i></h1>
 
       <div class="hero-grid">
         <div class="hero-copy">
-          <div class="hero-description">
-            <p>
-              <strong>Any-to-Any Multimodal Intelligence</strong> aims to build a
-              <strong>unified intelligent system</strong> capable of
-              <strong>understanding, reasoning, and generating</strong> across
-              <strong>arbitrary combinations of modalities</strong>. Unlike traditional multimodal
-              models, which are typically limited to fixed input-output modes such as text-to-image or
-              image-to-text, the any-to-any framework emphasizes flexible modeling capabilities in
-              scenarios involving <strong>multiple inputs</strong>, <strong>multiple outputs</strong>,
-              and <strong>interleaved modalities</strong>.
-            </p>
-
-            <p>
-              The core challenge lies in designing a <strong>unified architecture</strong> that
-              supports multimodal collaborative modeling, in learning how to
-              <strong>align semantics</strong> and <strong>control information flow</strong> in complex
-              interleaved structures, and in evaluating <strong>generalization</strong> and
-              <strong>scalability</strong> in real-world open environments. This direction therefore
-              involves not only innovation in model architecture, but also the systematic construction of
-              <strong>data organization methods</strong>, <strong>task design paradigms</strong>, and
-              <strong>evaluation frameworks</strong>. This page serves as a central hub for our
-              representative <strong>models</strong>, <strong>benchmarks</strong>,
-              <strong>workshops</strong>, and <strong>surveys</strong>.
-            </p>
+          <p class="lede">
+            One model, every direction. We build and evaluate foundation models that
+            <strong>understand, reason and generate across arbitrary combinations of modalities</strong>,
+            with multiple inputs, multiple outputs and interleaved content, instead of one fixed
+            input&ndash;output pair.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-solid" href="#models">Explore the works</a>
+            <a class="btn btn-line" href="https://github.com/Any2Any-Verse" target="_blank" rel="noreferrer">GitHub org</a>
           </div>
+          <dl class="hero-facts">
+            <div><dt>Model</dt><dd>NExT-GPT</dd></div>
+            <div><dt>Benchmark</dt><dd>UniM</dd></div>
+            <div><dt>Workshop</dt><dd>A2A-MML</dd></div>
+          </dl>
         </div>
 
-        <div class="hero-visual">
-          <div class="visual-frame">
-            <img src="assets/introduction.png" alt="Overview figure for Any-to-Any Multimodal Intelligence" />
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <section class="section-block" id="overview">
-      <div class="section-header">
-        <div>
-          <div class="section-kicker">Overview</div>
-        </div>
-      </div>
-
-      <div class="connection-grid">
-        <article class="connection-card">
-          <div class="connection-index">01</div>
-          <h3>Flagship models</h3>
-          <p>Core model papers push toward unified any-input any-output architectures and training paradigms.</p>
-          <!-- <ul>
-            <li>General multimodal understanding and generation</li>
-            <li>Interleaved instruction following</li>
-            <li>Cross-modal collaboration in one model</li>
-          </ul> -->
-        </article>
-
-        <article class="connection-card">
-          <div class="connection-index">02</div>
-          <h3>Benchmarks</h3>
-          <p>Evaluation work turns the vision into measurable tasks that stress flexible modality composition.</p>
-          <!-- <ul>
-            <li>Unified multimodal testbeds</li>
-            <li>Complex reasoning and generation settings</li>
-            <li>Scalable, realistic any-to-any evaluation</li>
-          </ul> -->
-        </article>
-
-        <article class="connection-card">
-          <div class="connection-index">03</div>
-          <h3>Workshops</h3>
-          <p>Workshops create a public venue for the field, clarifying open problems and bringing together adjacent communities.</p>
-          <!-- <ul>
-            <li>Shared terminology and scope</li>
-            <li>Cross-community discussion</li>
-            <li>Visible research momentum</li>
-          </ul> -->
-        </article>
-
-        <article class="connection-card">
-          <div class="connection-index">04</div>
-          <h3>Survey papers</h3>
-          <p>Survey work will consolidate technical progress, taxonomy, and unresolved challenges across this direction.</p>
-          <!-- <ul>
-            <li>Landscape of methods and tasks</li>
-            <li>Open challenges in architecture and evaluation</li>
-            <li>Guidance for future research</li>
-          </ul> -->
-        </article>
+        <figure class="orbit-wrap">
+          <svg class="orbit" id="orbit" viewBox="0 0 520 520" role="group" aria-labelledby="orbit-help">
+            <defs>
+              <radialGradient id="coreGrad" cx="42%" cy="38%" r="70%">
+                <stop offset="0" stop-color="#3fd0b5" />
+                <stop offset=".45" stop-color="#16615a" />
+                <stop offset="1" stop-color="#0f3b3a" />
+              </radialGradient>
+              <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="6" result="b" />
+                <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+              </filter>
+            </defs>
+            <circle class="ring ring-outer" cx="260" cy="260" r="232" />
+            <circle class="ring" cx="260" cy="260" r="190" />
+            <circle class="ring ring-inner" cx="260" cy="260" r="118" />
+            <g id="spokes" aria-hidden="true"></g>
+            <path id="flow-base" class="flow-base" d="" />
+            <path id="flow" class="flow" d="" />
+            <circle id="spark" class="spark" r="6" cx="-20" cy="-20" />
+            <g class="core" aria-hidden="true">
+              <circle cx="260" cy="260" r="52" fill="url(#coreGrad)" filter="url(#glow)" />
+              <circle cx="260" cy="260" r="64" class="core-halo" />
+            </g>
+            <g id="nodes"></g>
+          </svg>
+          <figcaption>
+            <p id="orbit-readout" class="readout" aria-live="polite"><span>Text</span> <b>&rarr;</b> <span>Video</span></p>
+            <p id="orbit-help" class="hint">Pick a source, then a target. Every pair routes through one shared core. Use Tab and Enter on the keyboard.</p>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="section-block" id="models">
-      <div class="section-header">
-        <div>
-          <div class="section-kicker">Models</div>
-          <!-- <h2 class="section-title">Representative model work</h2> -->
-        </div>
-        <!-- <div class="section-deck">
-          These papers form the technical backbone of the thread. They focus on unified multimodal
-          architectures that can both understand and generate across text, image, audio, and video
-          within a single any-to-any framework.
-        </div> -->
+    <section class="why" id="why" aria-labelledby="why-title">
+      <div class="why-art">
+        <img src="assets/hero-orbit.webp" alt="Illustration: six modality objects (a book, a framed picture, a sound wave, a film strip, a polyhedron and a walking figure) on an orbit around a teal core, linked by mint light paths" width="1536" height="1024" loading="lazy" />
       </div>
-
-      <div class="cards-grid">
-        <article class="paper-card model-card">
-          <div class="paper-media">
-            <img src="assets/models/nextgpt.png" alt="Architecture figure for NExT-GPT" />
-          </div>
-          <div class="paper-body">
-            <div class="paper-topline">
-              <span class="paper-type">Any2Any MLLM</span>
-              <span class="paper-status">ICML 2024 Oral</span>
-            </div>
-            <h3>NExT-GPT <span>Any-to-any multimodal model</span></h3>
-            <p>
-              NExT-GPT advances a unified framework for multimodal understanding and generation across
-              text, image, video, and audio. It supports interleaved multimodal prompting, cross-modal
-              reasoning, and controllable output generation inside one coherent model design.
-            </p>
-            <div class="tag-row">
-              <span class="tag">Unified architecture</span>
-              <span class="tag">Interleaved prompting</span>
-              <span class="tag">Cross-modal generation</span>
-            </div>
-            <div class="card-actions">
-              <a class="primary-link" href="https://next-gpt.github.io/" target="_blank" rel="noreferrer">Project</a>
-              <a href="https://arxiv.org/pdf/2309.05519.pdf" target="_blank" rel="noreferrer">Paper</a>
-              <a href="https://github.com/NExT-GPT/NExT-GPT" target="_blank" rel="noreferrer">Codes</a>
-            </div>
-          </div>
-        </article>
+      <div class="why-copy">
+        <p class="eyebrow">Why it matters</p>
+        <h2 id="why-title">From fixed pipes to an open orbit</h2>
+        <p>
+          Most multimodal systems are built for one route, such as text-to-image or image-to-text.
+          Real tasks mix modalities on both sides: a spoken question about a video answered with
+          an edited clip and a caption. Any-to-any modeling asks for a single architecture that
+          aligns semantics across modalities, controls information flow inside interleaved
+          sequences, and can be evaluated for generalization in open settings. This series covers
+          the three pieces this needs: <strong>models</strong>, <strong>benchmarks</strong> and a
+          <strong>community</strong> around them.
+        </p>
       </div>
     </section>
 
-    <section class="section-block" id="benchmarks">
-      <div class="section-header">
+    <section class="works" aria-label="Works">
+      <div class="works-head">
+        <p class="eyebrow">The verse</p>
+        <h2>Works in the series</h2>
+      </div>
+
+      <article class="work" id="models">
+        <a class="work-fig" href="https://next-gpt.github.io/" target="_blank" rel="noreferrer">
+          <img src="assets/models/nextgpt.webp" alt="NExT-GPT architecture: modality encoders and input projections feed an LLM, whose outputs drive image, audio and video diffusion decoders" width="1600" height="816" loading="lazy" />
+        </a>
+        <div class="work-body">
+          <div class="work-meta"><span class="kind">Model</span><span class="venue">ICML 2024 &middot; Oral</span></div>
+          <h3>NExT-GPT <span>Any-to-any multimodal LLM</span></h3>
+          <p>An end-to-end MLLM that couples an LLM with multimodal adaptors and diffusion decoders, so it can perceive and generate text, images, video and audio in arbitrary combinations.</p>
+          <ul class="mods" aria-label="Modalities covered">
+            <li class="on">Text</li><li class="on">Image</li><li class="on">Audio</li><li class="on">Video</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-solid" href="https://next-gpt.github.io/" target="_blank" rel="noreferrer">Project</a>
+            <a class="btn btn-line" href="https://arxiv.org/pdf/2309.05519.pdf" target="_blank" rel="noreferrer">Paper</a>
+            <a class="btn btn-line" href="https://github.com/Any2Any-Verse/NExT-GPT" target="_blank" rel="noreferrer">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="work work-flip" id="benchmarks">
+        <a class="work-fig" href="https://any2any-verse.github.io/unim/" target="_blank" rel="noreferrer">
+          <img src="assets/benchmarks/unim.webp" alt="UniM examples: interleaved user requests and model answers mixing text, images, audio, documents, code and 3D" width="1600" height="840" loading="lazy" />
+        </a>
+        <div class="work-body">
+          <div class="work-meta"><span class="kind">Benchmark</span><span class="venue">CVPR 2026</span></div>
+          <h3>UniM <span>A Unified Any-to-Any Interleaved Multimodal Benchmark</span></h3>
+          <p>31K instances across 30 domains and 7 modalities (text, image, audio, video, document, code, 3D) that test intertwined reasoning and generation in interleaved form.</p>
+          <ul class="mods" aria-label="Modalities covered">
+            <li class="on">Text</li><li class="on">Image</li><li class="on">Audio</li><li class="on">Video</li><li class="on">3D</li><li class="on">Doc</li><li class="on">Code</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-solid" href="https://any2any-verse.github.io/unim/" target="_blank" rel="noreferrer">Project</a>
+            <a class="btn btn-line" href="https://arxiv.org/abs/2603.05075" target="_blank" rel="noreferrer">Paper</a>
+            <a class="btn btn-line" href="https://github.com/liyanlin06/" target="_blank" rel="noreferrer">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="work" id="workshops">
+        <a class="work-fig" href="https://any2any-verse.github.io/workshop-cvpr26/" target="_blank" rel="noreferrer">
+          <img src="assets/workshops/a2amml.webp" alt="Banner of the A2A-MML workshop at CVPR 2026, June 2026, Denver" width="1200" height="558" loading="lazy" />
+        </a>
+        <div class="work-body">
+          <div class="work-meta"><span class="kind">Workshop</span><span class="venue">CVPR 2026</span></div>
+          <h3>A2A-MML <span>1st Workshop on Any-to-Any Multimodal Learning</span></h3>
+          <p>A venue for architectures, data, training and evaluation of systems that move freely between modalities, bringing adjacent communities together around shared open problems.</p>
+          <div class="actions">
+            <a class="btn btn-solid" href="https://any2any-verse.github.io/workshop-cvpr26/" target="_blank" rel="noreferrer">Workshop site</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="work work-flip" id="resources">
+        <a class="work-fig fig-awesome" href="https://github.com/Any2Any-Verse/awesome-any2any" target="_blank" rel="noreferrer" aria-label="Awesome Any2Any on GitHub">
+          <svg viewBox="0 0 640 340" aria-hidden="true">
+            <rect width="640" height="340" fill="#0f3b3a" />
+            <g fill="none" stroke="#3fd0b5" stroke-opacity=".28">
+              <circle cx="470" cy="170" r="130" /><circle cx="470" cy="170" r="90" stroke-dasharray="4 7" />
+            </g>
+            <circle cx="470" cy="170" r="30" fill="#3fd0b5" fill-opacity=".9" />
+            <g fill="#f6f1e7">
+              <circle cx="470" cy="40" r="11" /><circle cx="583" cy="105" r="11" /><circle cx="583" cy="235" r="11" />
+              <circle cx="470" cy="300" r="11" /><circle cx="357" cy="235" r="11" /><circle cx="357" cy="105" r="11" />
+            </g>
+            <g font-family="DM Sans, sans-serif" fill="#f6f1e7">
+              <text x="44" y="92" font-size="15" letter-spacing="3" fill="#3fd0b5">CURATED LIST</text>
+              <text x="44" y="146" font-size="40" font-family="DM Serif Display, serif">Awesome</text>
+              <text x="44" y="192" font-size="40" font-family="DM Serif Display, serif">Any2Any</text>
+            </g>
+            <g fill="#f6f1e7" fill-opacity=".55">
+              <rect x="44" y="232" width="74" height="22" rx="11" /><rect x="126" y="232" width="62" height="22" rx="11" /><rect x="196" y="232" width="70" height="22" rx="11" />
+            </g>
+            <g font-family="DM Sans, sans-serif" font-size="12" fill="#0f3b3a" text-anchor="middle">
+              <text x="81" y="247">Papers</text><text x="157" y="247">Data</text><text x="231" y="247">Tools</text>
+            </g>
+          </svg>
+        </a>
+        <div class="work-body">
+          <div class="work-meta"><span class="kind">Resource</span><span class="venue">GitHub</span></div>
+          <h3>Awesome Any2Any <span>Curated resources for any-to-any multimodal learning</span></h3>
+          <p>A continuously maintained collection of news, datasets, paper lists and tools on any-to-any generation and related multimodal research.</p>
+          <div class="actions">
+            <a class="btn btn-solid" href="https://github.com/Any2Any-Verse/awesome-any2any" target="_blank" rel="noreferrer">GitHub repo</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="work work-soon" id="surveys">
+        <div class="work-fig fig-survey" aria-hidden="true">
+          <svg viewBox="0 0 640 300">
+            <rect width="640" height="300" fill="#efe7d6" />
+            <g fill="none" stroke="#0f3b3a" stroke-opacity=".35" stroke-dasharray="3 6">
+              <circle cx="320" cy="150" r="110" /><circle cx="320" cy="150" r="62" />
+            </g>
+            <g fill="#0f3b3a">
+              <rect x="210" y="70" width="64" height="84" rx="4" fill-opacity=".12" /><rect x="288" y="56" width="64" height="84" rx="4" fill-opacity=".2" /><rect x="366" y="70" width="64" height="84" rx="4" fill-opacity=".12" />
+            </g>
+            <circle cx="320" cy="150" r="16" fill="#3fd0b5" />
+            <text x="320" y="252" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="14" letter-spacing="3" fill="#0f3b3a" fill-opacity=".7">IN PREPARATION</text>
+          </svg>
+        </div>
+        <div class="work-body">
+          <div class="work-meta"><span class="kind">Survey</span><span class="venue venue-soon">Coming soon</span></div>
+          <h3>Any2Any Survey <span>Taxonomy, methods and open challenges</span></h3>
+          <p>A forthcoming review of what counts as any-to-any multimodal modeling, how current approaches differ, and which evaluation settings are still missing.</p>
+          <div class="actions"><span class="pending">Link will be added when available</span></div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="foot-brand">
+        <img src="assets/logo.png" alt="" width="40" height="40" />
         <div>
-          <div class="section-kicker">Benchmarks</div>
+          <strong>Any2Any-Verse</strong>
+          <span>Any-to-Any Multimodal Foundation Models</span>
         </div>
       </div>
-
-      <div class="cards-grid">
-        <article class="paper-card model-card">
-          <div class="paper-media">
-            <img src="assets/benchmarks/unim.png" alt="Overview figure for UniM benchmark" />
-          </div>
-          <div class="paper-body">
-            <div class="paper-topline">
-              <span class="paper-type">Benchmark</span>
-              <span class="paper-status">CVPR 2026</span>
-            </div>
-            <h3>UniM 
-              <span>Unified any-to-any interleaved</span>
-              <span>multimodal benchmark</span>
-            </h3>
-            <p>
-              UniM is designed as a unified benchmark for any-to-any interleaved multimodal intelligence,
-              with 31K high-quality instances spanning 30 domains and 7 representative modalities:
-              text, image, audio, video, document, code, and 3D. It targets intertwined reasoning and
-              generation demands that go beyond conventional multimodal evaluation.
-            </p>
-            <div class="tag-row">
-              <span class="tag">31K instances</span>
-              <span class="tag">7 modalities</span>
-              <span class="tag">Interleaved evaluation</span>
-            </div>
-            <div class="card-actions">
-              <a class="primary-link" href="https://any2any-verse.github.io/unim" target="_blank" rel="noreferrer">Project</a>
-              <a href="https://arxiv.org/abs/2603.05075" target="_blank" rel="noreferrer">Paper</a>
-              <a href="https://github.com/liyanlin06/" target="_blank" rel="noreferrer">Codes</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section-block" id="workshops">
-      <div class="section-header">
-        <div>
-          <div class="section-kicker">Workshops</div>
-        </div>
-      </div>
-
-      <div class="cards-grid">
-        <article class="paper-card model-card">
-          <div class="paper-media">
-            <img src="assets/workshops/a2amml.png" alt="Poster-like visual for the A2A-MI workshop" />
-          </div>
-          <div class="paper-body">
-            <div class="paper-topline">
-              <span class="paper-type">Workshop</span>
-              <span class="paper-status">CVPR 2026 Workshop</span>
-            </div>
-            <h3>A2A-MI <span>The first workshop for this series</span></h3>
-            <p>
-              The Any-to-Any Multimodal Intelligence workshop centers on the next stage of multimodal
-              intelligence: systems that can understand, align, transform, and generate across arbitrary
-              modality sets. It provides a focal point for discussing architecture, training, data,
-              evaluation, and real-world deployment challenges.
-            </p>
-            <div class="tag-row">
-              <span class="tag">Community building</span>
-              <span class="tag">Open problems</span>
-              <span class="tag">Field shaping</span>
-            </div>
-            <div class="card-actions">
-              <a class="primary-link" href="https://any2any-verse.github.io/workshop-cvpr26/" target="_blank" rel="noreferrer">Workshop site</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section-block" id="surveys">
-      <div class="section-header">
-        <div>
-          <div class="section-kicker">Surveys</div>
-        </div>
-      </div>
-
-      <div class="cards-grid">
-        <article class="paper-card model-card">
-          <div class="paper-media">
-            <div class="survey-shell">
-              <div class="survey-shell-inner">
-                <span class="paper-status">In preparation</span>
-                <strong>A2A-MI Survey</strong>
-                <p>
-                  A forthcoming synthesis of methods, benchmarks, workshop themes, and unresolved
-                  questions across the A2A-MI landscape.
-                </p>
-              </div>
-            </div>
-          </div>
-          <div class="paper-body">
-            <div class="paper-topline">
-              <span class="paper-type">Survey paper</span>
-              <span class="paper-status">Coming soon</span>
-            </div>
-            <h3>Systematic landscape review <span>Taxonomy, methods, and open challenges</span></h3>
-            <p>
-              This module is reserved for the survey paper that will unify the thread from a higher
-              level: what counts as any-to-any multimodal intelligence, how existing approaches differ,
-              which evaluation settings are still missing, and where the most important opportunities lie.
-            </p>
-            <div class="tag-row">
-              <span class="tag">Taxonomy</span>
-              <span class="tag">Method landscape</span>
-              <span class="tag">Open problems</span>
-            </div>
-            <div class="card-actions">
-              <span>Link will be added when available</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="paper-card model-card">
-          <div class="paper-media">
-            <div class="awesome-shell">
-              <div class="awesome-shell-inner">
-                <span class="awesome-mini-tag">Community curated</span>
-                <strong>Awesome Any2Any</strong>
-                <p>
-                  A living repository that organizes the broader any-to-any landscape, including
-                  datasets, paper collections, workshops, surveys, tools, and ongoing community updates.
-                </p>
-                <div class="awesome-chip-row">
-                  <span class="awesome-chip">Datasets</span>
-                  <span class="awesome-chip">Papers</span>
-                  <span class="awesome-chip">Surveys</span>
-                  <span class="awesome-chip">Tools</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="paper-body">
-            <div class="paper-topline">
-              <span class="paper-type">Community resource</span>
-              <span class="paper-status">GitHub repository</span>
-            </div>
-            <h3>Awesome Any2Any <span>Curated resources for the A2A-MI landscape</span></h3>
-            <p>
-              This repository systematizes <strong>Any-to-Any Generation</strong> and adjacent A2A-MI
-              research through a continuously maintained collection of resources:
-              <strong>news</strong>, <strong>datasets</strong>, <strong>paper lists</strong>, and
-              <strong>tools</strong>.
-            </p>
-            <div class="tag-row">
-              <span class="tag">Paper collections</span>
-              <span class="tag">Datasets and tools</span>
-              <span class="tag">Community updates</span>
-            </div>
-            <div class="card-actions">
-              <a class="primary-link" href="https://github.com/any2any-verse/awesome-any2any" target="_blank" rel="noreferrer">GitHub repo</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <footer class="footer">
-      <div class="footer-note">
-        © Copyright 2026 Any-to-Any Multimodal Intelligence (A2A-MI). All rights reserved.
-      </div>
-      <div class="footer-contact">
-        Contact:
-        <a href="https://haofei.vip/" target="_blank" rel="noreferrer">Hao Fei</a>
+      <p class="foot-contact">
+        Contact: <a href="https://haofei.vip/" target="_blank" rel="noreferrer">Hao Fei</a>
         (<a href="mailto:haofei7419@gmail.com">haofei7419@gmail.com</a>);
         <a href="https://sqwu.top/" target="_blank" rel="noreferrer">Shengqiong Wu</a>
-        (<a href="mailto:shengqiongwu@gmail.com">shengqiongwu@gmail.com</a>).
-      </div>
-    </footer>
-  </div>
+        (<a href="mailto:shengqiongwu@gmail.com">shengqiongwu@gmail.com</a>)
+      </p>
+      <p class="foot-copy">&copy; 2026 Any2Any-Verse: Any-to-Any Multimodal Foundation Models</p>
+    </div>
+  </footer>
+
+  <script src="assets/orbit.js" defer></script>
 </body>
 </html>
